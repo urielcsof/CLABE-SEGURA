@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLABE Segura</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 370px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .toggle-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-btn.activa {
+      background: #16a34a;
+      border-color: #22c55e;
+    }
+    .toggle-btn.pausada {
+      background: #475569;
+      border-color: #64748b;
+    }
+    .content {
+      padding: 14px 16px 16px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .metric-label {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .metric-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .alerts-list {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+    }
+    .alert-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .alert-item:last-child {
+      border-bottom: none;
+    }
+    .alert-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .alert-tipo {
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tipo-fraude { color: #b91c1c; }
+    .tipo-no_verificado { color: #b45309; }
+    .tipo-actualizacion { color: #15803d; }
+    .alert-fecha {
+      font-size: 11px;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .alert-remitente {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f172a;
+      word-break: break-all;
+    }
+    .alert-motivo {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .empty {
+      padding: 20px 14px;
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 10px 14px;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #1e293b;
+    }
+    .footer-note {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="CLABE Segura" />
+      <div>
+        <div class="brand-title">CLABE Segura</div>
+        <div class="brand-sub" id="texto-estado">Protección SPEI activa</div>
+      </div>
+    </div>
+    <button type="button" id="btn-toggle-estado" class="toggle-btn activa">Activa</button>
+  </header>
+
+  <main class="content">
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-label">Proveedores verificados</div>
+        <div class="metric-value" id="contador-proveedores">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Alertas registradas</div>
+        <div class="metric-value" id="contador-alertas">0</div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>Alertas recientes</span>
+      <span id="subtitulo-alertas" style="font-weight:400;color:#64748b;">Últimas 6</span>
+    </div>
+
+    <div class="alerts-list" id="lista-alertas">
+      <div class="empty">Cargando historial local...</div>
+    </div>
+
+    <button type="button" id="btn-opciones" class="btn-primary">
+      Administrar proveedores y opciones
+    </button>
+
+    <div class="footer-note">
+      Datos guardados 100% en este navegador · Gmail y Outlook Web
+    </div>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

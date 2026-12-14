@@ -1,0 +1,504 @@
+/**
+ * CLABE Segura — content.css
+ *
+ * Estilos encapsulados con prefijo .cs- para evitar conflictos con Gmail y Outlook Web.
+ * La alerta roja es fija en la parte superior del viewport para impedir que el usuario
+ * la pase por alto antes de copiar una CLABE y hacer una transferencia SPEI.
+ */
+
+.cs-root,
+.cs-root * {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+.cs-oculto {
+  display: none !important;
+}
+
+/* =========================================================================
+   1. ALERTA ROJA FIJA (FRAUDE / DISCREPANCIA)
+   ========================================================================= */
+
+.cs-alerta-roja-wrapper {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(860px, calc(100vw - 28px));
+  z-index: 2147483647;
+  animation: cs-entrada 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-card-roja {
+  background: #991b1b;
+  color: #ffffff;
+  border: 2px solid #fca5a5;
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.42);
+}
+
+.cs-roja-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.cs-icono-alerta {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #991b1b;
+  font-weight: 800;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-roja-titulo-bloque {
+  flex: 1;
+  min-width: 0;
+}
+
+.cs-roja-etiqueta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fecaca;
+  margin-bottom: 4px;
+}
+
+.cs-roja-titulo {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cs-roja-motivo {
+  margin: 0;
+  font-size: 13px;
+  color: #fee2e2;
+}
+
+.cs-comparacion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cs-col-comparacion {
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.cs-col-peligro {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #fecaca;
+}
+
+.cs-col-segura {
+  background: #f0fdf4;
+  color: #0f172a;
+  border: 1px solid #bbf7d0;
+}
+
+.cs-col-titulo {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.cs-dato-fila {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.cs-dato-fila:last-child {
+  margin-bottom: 0;
+}
+
+.cs-dato-label {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.cs-dato-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+  color: #0f172a;
+}
+
+.cs-texto-peligro {
+  color: #b91c1c;
+}
+
+.cs-texto-seguro {
+  color: #15803d;
+}
+
+.cs-muted {
+  color: #64748b;
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.cs-diff {
+  background: #fecaca;
+  color: #7f1d1d;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.cs-nota-tecnica {
+  font-size: 12px;
+  color: #fef2f2;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.cs-acciones-roja {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.cs-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 140ms ease, opacity 140ms ease;
+}
+
+.cs-btn:active {
+  transform: scale(0.98);
+}
+
+.cs-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cs-btn-blanco {
+  background: #ffffff;
+  color: #991b1b;
+}
+
+.cs-btn-blanco:hover {
+  background: #fef2f2;
+}
+
+.cs-btn-borde-claro {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.cs-btn-borde-claro:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cs-btn-peligro-confirmar {
+  background: #facc15;
+  color: #0f172a;
+}
+
+.cs-btn-peligro-confirmar:hover:not(:disabled) {
+  background: #fde047;
+}
+
+.cs-confirmacion-panel {
+  margin-top: 12px;
+  padding: 14px;
+  background: rgba(15, 23, 42, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+}
+
+.cs-confirmacion-texto {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.cs-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  color: #fef2f2;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.cs-checkbox-label input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: #facc15;
+}
+
+.cs-confirmacion-error {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================================================
+   2. INSIGNIA VERDE DISCRETA (PROVEEDOR VERIFICADO)
+   ========================================================================= */
+
+.cs-insignia-verde {
+  position: fixed;
+  top: 14px;
+  right: 20px;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f0fdf4;
+  color: #14532d;
+  border: 1px solid #86efac;
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  max-width: 420px;
+  animation: cs-entrada 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-verde-check {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-verde-texto {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+}
+
+.cs-verde-texto strong {
+  font-size: 13px;
+  color: #14532d;
+}
+
+.cs-verde-texto span {
+  color: #166534;
+}
+
+.cs-cerrar-discreto {
+  background: transparent;
+  border: none;
+  color: #166534;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+/* =========================================================================
+   3. ALERTA AMARILLA (REMITENTE NO VERIFICADO)
+   ========================================================================= */
+
+.cs-alerta-amarilla-wrapper {
+  position: fixed;
+  top: 14px;
+  right: 20px;
+  width: min(520px, calc(100vw - 28px));
+  z-index: 2147483646;
+  animation: cs-entrada 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-card-amarilla {
+  background: #fffbeb;
+  color: #78350f;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+}
+
+.cs-amarilla-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cs-icono-amarillo {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #d97706;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-amarilla-contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+.cs-amarilla-titulo {
+  font-size: 14px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 4px;
+}
+
+.cs-amarilla-desc {
+  margin: 0;
+  font-size: 13px;
+  color: #78350f;
+}
+
+.cs-dato-mono-inline {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: #fef3c7;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.cs-cerrar-amarillo {
+  background: transparent;
+  border: none;
+  color: #92400e;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.cs-amarilla-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cs-btn-ambar {
+  background: #b45309;
+  color: #ffffff;
+}
+
+.cs-btn-ambar:hover {
+  background: #92400e;
+}
+
+.cs-btn-neutro {
+  background: #ffffff;
+  color: #78350f;
+  border-color: #fcd34d;
+}
+
+.cs-btn-neutro:hover {
+  background: #fef3c7;
+}
+
+.cs-form-rapido {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #fde68a;
+}
+
+.cs-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.cs-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #78350f;
+}
+
+.cs-form-grid input {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13px;
+}
+
+@keyframes cs-entrada {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.cs-insignia-verde,
+.cs-alerta-amarilla-wrapper {
+  animation-name: cs-entrada-derecha;
+}
+
+@keyframes cs-entrada-derecha {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 680px) {
+  .cs-comparacion-grid,
+  .cs-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

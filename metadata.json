@@ -1,0 +1,6 @@
+{
+  "name": "CLABE Segura",
+  "description": "Extensión de Chrome Manifest V3 y simulador en vivo para detectar suplantación de proveedores y fraude SPEI en Gmail y Outlook Web.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLABE Segura — Opciones y Proveedores Verificados</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+    .grid-top {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 32px;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .panel h2 {
+      margin: 0 0 4px 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .panel-sub {
+      margin: 0 0 18px 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .field input:focus {
+      outline: 2px solid #0f172a;
+      outline-offset: 1px;
+      border-color: #0f172a;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .hint {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .hint.ok { color: #15803d; font-weight: 600; }
+    .hint.warn { color: #b45309; font-weight: 600; }
+    .form-error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .form-ok {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1e293b; }
+    .btn-secondary {
+      background: #ffffff;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+    .btn-secondary:hover { background: #f1f5f9; }
+    .btn-danger-text {
+      background: transparent;
+      color: #b91c1c;
+      padding: 5px 8px;
+      font-size: 12px;
+    }
+    .btn-danger-text:hover { background: #fef2f2; }
+    .btn-edit-text {
+      background: transparent;
+      color: #0f172a;
+      padding: 5px 8px;
+      font-size: 12px;
+    }
+    .btn-edit-text:hover { background: #f1f5f9; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 13px;
+      width: 260px;
+      max-width: 100%;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      padding: 10px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .empty-row {
+      text-align: center;
+      color: #64748b;
+      padding: 28px 12px;
+    }
+    .estado-fraude { color: #b91c1c; font-weight: 700; }
+    .estado-no_verificado { color: #b45309; font-weight: 700; }
+    .estado-actualizacion { color: #15803d; font-weight: 700; }
+    .select-filtro {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 13px;
+      background: #ffffff;
+    }
+    @media (max-width: 900px) {
+      .grid-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="CLABE Segura" />
+      <div>
+        <h1>CLABE Segura</h1>
+        <p>Catálogo local de proveedores verificados e historial de alertas SPEI</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="button" id="btn-exportar-csv" class="btn btn-primary">Exportar alertas en CSV</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-top">
+      <!-- Formulario Alta / Edición de proveedor -->
+      <section class="panel">
+        <h2 id="titulo-form">Nuevo proveedor verificado</h2>
+        <p class="panel-sub">Registra únicamente datos confirmados por teléfono, contrato o estado de cuenta oficial.</p>
+
+        <div id="msg-error" class="form-error"></div>
+        <div id="msg-ok" class="form-ok"></div>
+
+        <form id="form-proveedor">
+          <input type="hidden" id="proveedor-id" />
+
+          <div class="field">
+            <label for="input-nombre">Nombre o razón social del proveedor</label>
+            <input type="text" id="input-nombre" placeholder="Ej. Aceros del Bajío S.A. de C.V." required />
+          </div>
+
+          <div class="field">
+            <label for="input-dominio">Dominio de correo verificado</label>
+            <input type="text" id="input-dominio" placeholder="Ej. acerosdelbajio.com.mx" required />
+            <div class="hint">Solo el dominio después de la @, sin espacios.</div>
+          </div>
+
+          <div class="field">
+            <label for="input-rfc">RFC del proveedor</label>
+            <input type="text" id="input-rfc" class="mono" maxlength="13" placeholder="Ej. ABA180415K92" required />
+            <div class="hint">12 caracteres (persona moral) o 13 caracteres (persona física).</div>
+          </div>
+
+          <div class="field">
+            <label for="input-clabe">CLABE interbancaria verificada (18 dígitos)</label>
+            <input type="text" id="input-clabe" class="mono" maxlength="24" placeholder="012180004589123451" required />
+            <div class="hint" id="hint-clabe">Ingresa los 18 dígitos sin letras.</div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" id="btn-guardar" class="btn btn-primary">Guardar proveedor</button>
+            <button type="button" id="btn-cancelar-edicion" class="btn btn-secondary" style="display:none;">Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Lista de proveedores -->
+      <section class="panel">
+        <div class="toolbar">
+          <div>
+            <h2>Proveedores verificados (<span id="total-proveedores">0</span>)</h2>
+            <p class="panel-sub" style="margin-bottom:0;">Guardados localmente en chrome.storage.local</p>
+          </div>
+          <input type="search" id="buscar-proveedor" class="search-input" placeholder="Buscar por nombre, dominio o RFC..." />
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Proveedor</th>
+                <th>Dominio verificado</th>
+                <th>RFC</th>
+                <th>CLABE verificada</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-proveedores"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Historial de alertas -->
+    <section class="panel">
+      <div class="toolbar">
+        <div>
+          <h2>Historial de alertas (<span id="total-alertas">0</span>)</h2>
+          <p class="panel-sub" style="margin-bottom:0;">Registro local de discrepancias, remitentes no verificados y cambios confirmados</p>
+        </div>
+        <div class="btn-row">
+          <select id="filtro-tipo-alerta" class="select-filtro" aria-label="Filtrar por tipo de alerta">
+            <option value="todas">Todos los eventos</option>
+            <option value="fraude">Solo posibles fraudes</option>
+            <option value="no_verificado">Remitentes no verificados</option>
+            <option value="actualizacion">Actualizaciones confirmadas</option>
+          </select>
+          <button type="button" id="btn-limpiar-historial" class="btn btn-secondary">Limpiar historial</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Remitente</th>
+              <th>Motivo</th>
+              <th>CLABE detectada / verificada</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-alertas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="options.js"></script>
+</body>
+</html>
