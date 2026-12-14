@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Declaración de Privacidad — CLABE Segura</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 24px;
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #0f172a;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+    }
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      color: #0f172a;
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 28px 32px;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      margin: 0 0 24px 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+    .resumen {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 16px 18px;
+      color: #14532d;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    h2 {
+      margin: 26px 0 10px 0;
+      font-size: 17px;
+      color: #0f172a;
+    }
+    p {
+      margin: 0 0 12px 0;
+      color: #334155;
+    }
+    ul {
+      margin: 0 0 14px 0;
+      padding-left: 20px;
+      color: #334155;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    @media (max-width: 640px) {
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="CLABE Segura" />
+        <span>CLABE Segura</span>
+      </div>
+      <a href="options.html" class="back-link">Volver a Opciones</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <h1>Declaración de Privacidad</h1>
+      <p class="meta">Última actualización: 14 de diciembre de 2026 · Extensión para Google Chrome (Manifest V3)</p>
+
+      <div class="resumen">
+        <strong>En resumen:</strong> CLABE Segura lee el correo que tienes abierto en Gmail o Outlook Web únicamente para detectar números CLABE (18 dígitos), RFC y dominio del remitente y compararlos contra tus proveedores verificados. <strong>Todo ocurre 100% en tu navegador. Ningún correo ni dato financiero sale jamás de tu computadora.</strong>
+      </div>
+
+      <h2>1. Por qué la extensión lee el contenido de los correos</h2>
+      <p>
+        El objetivo único de CLABE Segura es evitar pagos SPEI a cuentas fraudulentas cuando un atacante suplanta a un proveedor real o modifica una CLABE en un hilo de correo. Para lograrlo, la extensión inspecciona en tiempo real el correo visible en pantalla dentro de <code>mail.google.com</code>, <code>outlook.live.com</code> y <code>outlook.office.com</code>.
+      </p>
+      <ul>
+        <li>Lee la dirección y el dominio del remitente del correo abierto.</li>
+        <li>Escanea el texto visible del mensaje en busca de secuencias CLABE de 18 dígitos y RFC mexicanos (persona moral o física).</li>
+        <li>Lee el asunto únicamente para dejar referencia local si se dispara una alerta de posible fraude o de remitente no verificado.</li>
+      </ul>
+      <p>
+        El texto completo de tus correos <strong>nunca se almacena en disco ni se transmite por internet</strong>; se procesa únicamente en memoria mientras el correo está abierto y se descarta al cambiar de mensaje.
+      </p>
+
+      <h2>2. Qué datos se guardan localmente</h2>
+      <p>
+        Todos los datos persistentes se guardan exclusivamente en tu dispositivo mediante <code>chrome.storage.local</code>:
+      </p>
+      <ul>
+        <li><strong>Proveedores verificados:</strong> nombre, dominio verificado, RFC y CLABE de 18 dígitos que tú das de alta o confirmas explícitamente.</li>
+        <li><strong>Historial de alertas:</strong> fecha, tipo de alerta, remitente, motivo, asunto y las CLABE/RFC involucradas en la discrepancia.</li>
+        <li><strong>Estado de la extensión:</strong> si la protección está activa o pausada.</li>
+      </ul>
+
+      <h2>3. Cero servidores externos y cero terceros</h2>
+      <p>
+        CLABE Segura no utiliza servidores propios ni de terceros, no requiere crear cuenta, no realiza llamadas de red externas, no incluye analítica ni rastreadores y no vende, comparte ni utiliza información del usuario para publicidad ni entrenamiento de modelos de IA.
+      </p>
+
+      <h2>4. Permisos utilizados</h2>
+      <ul>
+        <li><code>storage</code>: guardar localmente tus proveedores verificados, tu preferencia de pausa y el historial exportable a CSV.</li>
+        <li><strong>Scripts de contenido en Gmail y Outlook Web:</strong> leer localmente el mensaje abierto y mostrar sobre la interfaz la alerta roja de posible fraude, la insignia verde de verificación o la alerta amarilla de remitente no registrado.</li>
+      </ul>
+
+      <h2>5. Cumplimiento de Uso Limitado (Chrome Web Store)</h2>
+      <p>
+        El acceso y procesamiento de la información visible en tu correo web se apega estrictamente a la Política de Datos de Usuario de Chrome Web Store: se utiliza únicamente para ofrecer la protección anti-fraude SPEI solicitada por el usuario, de forma local y sin transmisión externa.
+      </p>
+
+      <h2>6. Control y borrado de tus datos</h2>
+      <p>
+        Puedes pausar la extensión en cualquier momento desde su menú emergente, exportar tu historial de alertas a CSV, editar o borrar proveedores, limpiar el historial desde la página de Opciones o desinstalar la extensión en <code>chrome://extensions</code> para eliminar por completo todo dato guardado en <code>chrome.storage.local</code>.
+      </p>
+    </article>
+  </main>
+</body>
+</html>

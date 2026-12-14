@@ -8,6 +8,23 @@ import popupHtmlRaw from '../../extension/popup.html?raw';
 import popupJsRaw from '../../extension/popup.js?raw';
 import optionsHtmlRaw from '../../extension/options.html?raw';
 import optionsJsRaw from '../../extension/options.js?raw';
+import privacidadMdRaw from '../../extension/PRIVACIDAD.md?raw';
+import privacidadHtmlRaw from '../../extension/privacidad.html?raw';
+import manualUsuarioRaw from '../../extension/MANUAL_USUARIO.md?raw';
+
+import icon16Url from '../../extension/icons/icon16.png?url';
+import icon48Url from '../../extension/icons/icon48.png?url';
+import icon128Url from '../../extension/icons/icon128.png?url';
+
+export const PRIVACIDAD_MD = privacidadMdRaw;
+export const PRIVACIDAD_HTML = privacidadHtmlRaw;
+export const MANUAL_USUARIO_MD = manualUsuarioRaw;
+
+export const ICONOS_EXTENSION = {
+  16: icon16Url,
+  48: icon48Url,
+  128: icon128Url,
+} as const;
 
 export const IMAGENES_GENERADAS = {
   icon: '/src/assets/images/clabe_segura_icon_1797260408250.jpg',
@@ -18,7 +35,7 @@ export const IMAGENES_GENERADAS = {
 
 export interface ArchivoExtension {
   nombre: string;
-  lenguaje: 'json' | 'javascript' | 'css' | 'html';
+  lenguaje: 'json' | 'javascript' | 'css' | 'html' | 'markdown';
   descripcion: string;
   contenido: string;
 }
@@ -72,51 +89,35 @@ export const ARCHIVOS_EXTENSION: ArchivoExtension[] = [
     descripcion: 'CRUD en chrome.storage.local, validación Banxico de CLABE, validación RFC y descarga CSV UTF-8.',
     contenido: optionsJsRaw,
   },
+  {
+    nombre: 'privacidad.html',
+    lenguaje: 'html',
+    descripcion: 'Declaración de privacidad HTML lista para enlazar desde Opciones y alojar como URL en Chrome Web Store.',
+    contenido: privacidadHtmlRaw,
+  },
+  {
+    nombre: 'PRIVACIDAD.md',
+    lenguaje: 'markdown',
+    descripcion: 'Declaración de privacidad completa en Markdown y textos listos para la ficha de Chrome Web Store.',
+    contenido: privacidadMdRaw,
+  },
+  {
+    nombre: 'MANUAL_USUARIO.md',
+    lenguaje: 'markdown',
+    descripcion: 'Guía práctica paso a paso para instalar, registrar proveedores y reaccionar ante alertas SPEI.',
+    contenido: manualUsuarioRaw,
+  },
 ];
 
 /**
- * Redimensiona una imagen generada a PNG exacto (16x16, 48x48 o 128x128) usando Canvas del navegador.
+ * Obtiene el PNG real generado en /extension/icons/ para 16, 48 o 128 px.
  */
-export async function generarIconoPngBlob(srcUrl: string, size: number): Promise<Blob> {
-  const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-    const el = new Image();
-    el.crossOrigin = 'anonymous';
-    el.onload = () => resolve(el);
-    el.onerror = () => reject(new Error('No se pudo cargar el ícono base.'));
-    el.src = srcUrl;
-  });
-
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Contexto Canvas no disponible.');
-
-  // Esquinas suavemente redondeadas para look nativo de extensión Chrome
-  const radio = Math.round(size * 0.2);
-  ctx.beginPath();
-  ctx.moveTo(radio, 0);
-  ctx.lineTo(size - radio, 0);
-  ctx.quadraticCurveTo(size, 0, size, radio);
-  ctx.lineTo(size, size - radio);
-  ctx.quadraticCurveTo(size, size, size - radio, size);
-  ctx.lineTo(radio, size);
-  ctx.quadraticCurveTo(0, size, 0, size - radio);
-  ctx.lineTo(0, radio);
-  ctx.quadraticCurveTo(0, 0, radio, 0);
-  ctx.closePath();
-  ctx.clip();
-
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, 0, 0, size, size);
-
-  return new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob((blob) => {
-      if (blob) resolve(blob);
-      else reject(new Error('Error al exportar PNG.'));
-    }, 'image/png');
-  });
+export async function generarIconoPngBlob(_srcUrl: string, size: number): Promise<Blob> {
+  const url =
+    size === 16 ? ICONOS_EXTENSION[16] : size === 48 ? ICONOS_EXTENSION[48] : ICONOS_EXTENSION[128];
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error(`No se pudo cargar icons/icon${size}.png`);
+  return resp.blob();
 }
 
 /**
@@ -125,12 +126,12 @@ export async function generarIconoPngBlob(srcUrl: string, size: number): Promise
 export async function descargarPaqueteExtensionZip(): Promise<void> {
   const zip = new JSZip();
 
-  // 1. Los 8 archivos obligatorios en la raíz de la carpeta de la extensión
+  // 1. Archivos raíz de la extensión (8 archivos base + privacidad.html + PRIVACIDAD.md)
   for (const archivo of ARCHIVOS_EXTENSION) {
     zip.file(archivo.nombre, archivo.contenido);
   }
 
-  // 2. Íconos PNG oficiales en icons/icon16.png, icon48.png, icon128.png
+  // 2. Íconos PNG reales en icons/icon16.png, icon48.png, icon128.png
   const [icon16, icon48, icon128] = await Promise.all([
     generarIconoPngBlob(IMAGENES_GENERADAS.icon, 16),
     generarIconoPngBlob(IMAGENES_GENERADAS.icon, 48),

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, Copy, Play } from 'lucide-react';
 import { CASOS_PRUEBA_CORREOS, PROVEEDORES_INICIALES } from '../data/testCases';
 import { formatearClabe } from '../lib/clabeEngine';
+import { PRIVACIDAD_HTML, PRIVACIDAD_MD } from '../lib/extensionBundle';
 
 interface GuideAndTestsViewProps {
   onProbarEnSimulador: (casoId: string) => void;
@@ -198,6 +199,60 @@ export default function GuideAndTestsView({ onProbarEnSimulador }: GuideAndTests
             );
           })}
         </div>
+      </section>
+
+      {/* Declaración de Privacidad y ficha Chrome Web Store */}
+      <section className="rounded-xl border border-slate-200 bg-white p-6">
+        <div className="flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-lg font-bold text-slate-900">
+              Declaración de Privacidad y ficha de Chrome Web Store
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-600">
+              Explica con claridad por qué la extensión lee correos abiertos en Gmail/Outlook Web de forma 100% local, lista para publicar.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => copiarCorreo('privacidad_md', PRIVACIDAD_MD)}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+            >
+              {copiadoId === 'privacidad_md' ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  Copiada
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  Copiar Declaración (.md)
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const blob = new Blob([PRIVACIDAD_HTML], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'privacidad.html';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+              }}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+            >
+              Descargar privacidad.html
+            </button>
+          </div>
+        </div>
+
+        <pre className="mt-4 max-h-[420px] overflow-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-slate-50 p-4 font-sans text-xs leading-relaxed text-slate-800">
+          {PRIVACIDAD_MD}
+        </pre>
       </section>
     </div>
   );

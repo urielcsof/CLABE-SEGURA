@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Download, ShieldCheck } from 'lucide-react';
-import { IMAGENES_GENERADAS, generarIconoPngBlob } from '../lib/extensionBundle';
+import { ICONOS_EXTENSION, IMAGENES_GENERADAS, generarIconoPngBlob } from '../lib/extensionBundle';
 
 export default function AssetsGalleryView() {
   const [descargando, setDescargando] = useState<string | null>(null);
@@ -48,7 +48,7 @@ export default function AssetsGalleryView() {
           Íconos de extensión y miniaturas para Chrome Web Store
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Todos los activos gráficos se incluyen automáticamente en el paquete ZIP dentro de <span className="font-mono text-xs">icons/</span> y <span className="font-mono text-xs">store/</span>, o puedes descargar cada archivo por separado.
+          Los archivos PNG reales ya existen en <span className="font-mono text-xs">extension/icons/</span> y se empaquetan automáticamente en el ZIP junto con las miniaturas en <span className="font-mono text-xs">store/</span>.
         </p>
       </div>
 
@@ -62,11 +62,11 @@ export default function AssetsGalleryView() {
               </div>
             ) : (
               <img
-                src={IMAGENES_GENERADAS.icon}
-                alt="Ícono maestro de CLABE Segura"
+                src={ICONOS_EXTENSION[128]}
+                alt="Ícono oficial 128x128 de CLABE Segura"
                 referrerPolicy="no-referrer"
                 onError={() => setFallosImg((prev) => ({ ...prev, icon: true }))}
-                className="h-32 w-32 rounded-2xl object-cover shadow-sm"
+                className="h-32 w-32 object-contain"
               />
             )}
           </div>
@@ -74,10 +74,10 @@ export default function AssetsGalleryView() {
           <div className="space-y-4">
             <div>
               <h2 className="text-base font-bold text-slate-900">
-                Íconos oficiales Manifest V3 (PNG con bordes redondeados)
+                Íconos oficiales Manifest V3 (PNG RGBA con transparencia)
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Chrome requiere tres resoluciones exactas declaradas en <span className="font-mono">manifest.json</span>: barra de herramientas (16px), administración de extensiones (48px) y ficha de Chrome Web Store (128px).
+                Generados en las tres resoluciones exactas declaradas en <span className="font-mono">manifest.json</span>: barra de herramientas (16px), administración de extensiones (48px) y Chrome Web Store (128px).
               </p>
             </div>
 
@@ -86,14 +86,14 @@ export default function AssetsGalleryView() {
                 <div key={size} className="flex flex-col items-start gap-2">
                   <div className="flex h-16 items-end">
                     <img
-                      src={IMAGENES_GENERADAS.icon}
+                      src={ICONOS_EXTENSION[size]}
                       alt={`Vista previa ${size} por ${size} píxeles`}
                       referrerPolicy="no-referrer"
                       style={{
                         width: size === 128 ? 64 : size,
                         height: size === 128 ? 64 : size,
                       }}
-                      className="rounded-md border border-slate-200 object-cover"
+                      className="object-contain"
                     />
                   </div>
                   <div className="font-mono text-xs text-slate-600 tabular-nums">

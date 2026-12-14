@@ -41,10 +41,10 @@ export default function CodeFilesView({
       <div className="flex flex-col gap-3 border-b border-slate-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Código fuente completo de la extensión (8 archivos)
+            Código fuente completo de la extensión ({ARCHIVOS_EXTENSION.length} archivos)
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Manifest V3 puro sin dependencias externas. Todo el código está comentado en español y se empaqueta tal cual en el ZIP.
+            Manifest V3 puro sin dependencias externas: los 8 archivos base, Declaración de Privacidad (<span className="font-mono text-xs">privacidad.html</span> / <span className="font-mono text-xs">PRIVACIDAD.md</span>) y la carpeta <span className="font-mono text-xs">icons/</span> ya lista.
           </p>
         </div>
         <button
